@@ -7,6 +7,8 @@ module Gnosis
 
     validates :url, uniqueness: true
 
+    before_save { self.repository = RepositorySlug.from_url(url) }
+
     scope :open, -> { where(state: %w[open draft]) }
     scope :merged, -> { where(state: 'merged') }
 
