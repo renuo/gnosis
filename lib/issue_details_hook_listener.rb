@@ -98,9 +98,9 @@ class IssueDetailsHookListener < Redmine::Hook::ViewListener
         deployment = deployments_by_branch[branch]
         connector = idx == branches.length - 1 ? '└──' : '├──'
         <<-ROW
-          <a href='#{deployment['url']}' target='_blank' id='deployment-#{deployment['id']}' class="gnosis-deploy-link">
+          <a href='#{h deployment['url']}' target='_blank' id='deployment-#{deployment['id']}' class="gnosis-deploy-link">
             <span>#{connector}</span>
-            <span>#{branch}</span>
+            <span>#{h branch}</span>
             <span>#{deployment_status_icon(deployment['has_passed'])}</span>
             <span>#{format_deployment_time(deployment['ci_date'])}</span>
           </a>
@@ -121,8 +121,8 @@ class IssueDetailsHookListener < Redmine::Hook::ViewListener
       <<-LISTOBJECT
         <div class="gnosis-pr-entry">
           <div>
-            <a href='#{pr['url']}' target='_blank' id='pr-#{pr['id']}' class="gnosis-pr-link">#{h pr['title']}</a>
-            <span class="gnosis-pr-state">#{state_icon(pr['state'])} #{pr['state']}</span>
+            <a href='#{h pr['url']}' target='_blank' id='pr-#{pr['id']}' class="gnosis-pr-link">#{h pr['title']}</a>
+            <span class="gnosis-pr-state">#{state_icon(pr['state'])} #{h pr['state']}</span>
           </div>
           #{formatted_deployments}
         </div>
